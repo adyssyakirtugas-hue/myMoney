@@ -1,0 +1,1065 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="MyMoney adalah website pengelolaan keuangan pribadi untuk membantu mencatat pemasukan, pengeluaran, dan merencanakan keuangan.">
+
+    <meta name="theme-color" content="#142b45">
+
+    <title>MyMoney - Personal Finance</title>
+
+    <!-- CSS UTAMA -->
+    <link rel="stylesheet" href="myMoney.CSS">
+</head>
+
+<body>
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="sidebar">
+        <div class="logo">MyMoney.</div>
+
+        <nav class="menu">
+            <a class="active" href="#home">🏠 Home</a>
+            <a href="#dashboard">📊 Dashboard</a>
+            <a href="#form-transaksi">💰 Tambah Transaksi</a>
+            <a href="#riwayat">📋 Riwayat Transaksi</a>
+            <a href="#kalender">📅 Kalender Keuangan</a>
+            <a href="#statistik">📈 Statistik</a>
+            <a href="#faq">❓ FAQ</a>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- 1. HOME PAGE -->
+        <section class="home-page hidden" id="home">
+
+            <div class="home-hero">
+                <div class="home-hero-content">
+                    <span class="home-label">PERSONAL FINANCE MANAGEMENT</span>
+
+                    <h1>
+                        Kelola Keuanganmu,
+                        <span>Wujudkan Masa Depanmu.</span>
+                    </h1>
+
+                    <p>
+                        Selamat datang di MyMoney, solusi sederhana
+                        untuk membantu kamu mencatat, mengatur,
+                        dan memantau kondisi keuangan pribadi
+                        dengan lebih mudah dan terarah.
+                    </p>
+
+                    <button type="button" class="home-start-btn"
+                        onclick="showPage('dashboard')">
+                        Mulai Kelola Keuangan →
+                    </button>
+                </div>
+
+                <div class="home-hero-icon">💰</div>
+            </div>
+
+            <!-- ABOUT MYMONEY -->
+            <section class="home-about">
+                <div class="home-section-heading">
+                    <span>TENTANG KAMI</span>
+                    <h2>Apa Itu MyMoney?</h2>
+                    <p>
+                        Mengenal lebih dekat platform pengelolaan
+                        keuangan pribadi yang dirancang untuk
+                        membantu aktivitas finansial sehari-hari.
+                    </p>
+                </div>
+
+                <div class="home-about-card">
+                    <div class="home-about-icon">📊</div>
+
+                    <div>
+                        <h3>Pengelolaan Keuangan Lebih Mudah</h3>
+                        <p>
+                            MyMoney merupakan website pengelolaan
+                            keuangan pribadi yang membantu pengguna
+                            mencatat pemasukan, pengeluaran,
+                            melihat riwayat transaksi, serta
+                            menyusun rencana keuangan.
+
+                            Dengan tampilan yang sederhana dan
+                            fitur yang mudah digunakan, MyMoney
+                            diharapkan dapat membantu pengguna
+                            memahami kondisi keuangan mereka
+                            secara lebih teratur.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MAIN FEATURES -->
+            <section class="home-features">
+                <div class="home-section-heading">
+                    <span>FITUR UNGGULAN</span>
+                    <h2>Kenali Fitur MyMoney</h2>
+                    <p>
+                        Berbagai fitur yang tersedia untuk
+                        membantu mengelola keuanganmu.
+                    </p>
+                </div>
+
+                <div class="home-feature-grid">
+                    <div class="home-feature-card">
+                        <div class="home-feature-icon">📊</div>
+                        <h3>Dashboard Keuangan</h3>
+                        <p>
+                            Melihat ringkasan saldo, total pemasukan,
+                            dan total pengeluaran dalam satu tampilan.
+                        </p>
+                    </div>
+
+                    <div class="home-feature-card">
+                        <div class="home-feature-icon">💰</div>
+                        <h3>Tambah Transaksi</h3>
+                        <p>
+                            Mencatat setiap pemasukan dan pengeluaran
+                            dengan informasi tanggal, kategori,
+                            nominal, dan keterangan.
+                        </p>
+                    </div>
+
+                    <div class="home-feature-card">
+                        <div class="home-feature-icon">📋</div>
+                        <h3>Riwayat Transaksi</h3>
+                        <p>
+                            Memantau transaksi yang telah dicatat
+                            dan mengelola data transaksi.
+                        </p>
+                    </div>
+
+                    <div class="home-feature-card">
+                        <div class="home-feature-icon">📅</div>
+                        <h3>Kalender Keuangan</h3>
+                        <p>
+                            Membuat rencana pemasukan dan
+                            pengeluaran berdasarkan tanggal
+                            yang ditentukan.
+                        </p>
+                    </div>
+
+                    <div class="home-feature-card">
+                        <div class="home-feature-icon">📈</div>
+                        <h3>Laporan Keuangan</h3>
+                        <p>
+                            Melihat ringkasan pemasukan,
+                            pengeluaran, dan perbandingan
+                            keuangan berdasarkan bulan.
+                        </p>
+                    </div>
+
+                    <div class="home-feature-card">
+                        <div class="home-feature-icon">📊</div>
+                        <h3>Statistik Keuangan</h3>
+                        <p>
+                            Menganalisis perkembangan keuangan
+                            melalui grafik, perbandingan transaksi,
+                            dan ringkasan cashflow.
+                        </p>
+                    </div>
+
+                    <div class="home-feature-card">
+                        <div class="home-feature-icon">🌙</div>
+                        <h3>Light & Dark Mode</h3>
+                        <p>
+                            Menyesuaikan tampilan website
+                            dengan pilihan tema terang,
+                            gelap, atau mengikuti sistem.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PURPOSE -->
+            <section class="home-purpose">
+                <div class="home-section-heading">
+                    <span>TUJUAN KAMI</span>
+                    <h2>Kenapa MyMoney Dibuat?</h2>
+                </div>
+
+                <div class="home-purpose-card">
+                    <div class="home-purpose-icon">🎯</div>
+                    <p>
+                        MyMoney dibuat dengan tujuan membantu
+                        pengguna membangun kebiasaan mengelola
+                        keuangan secara lebih disiplin.
+
+                        Melalui pencatatan transaksi dan
+                        perencanaan keuangan, pengguna dapat
+                        mengetahui ke mana uang digunakan,
+                        memahami pola pengeluaran, serta
+                        membuat keputusan finansial dengan
+                        lebih bijak.
+                    </p>
+                </div>
+            </section>
+
+            <!-- HOW TO USE -->
+            <section class="home-steps">
+                <div class="home-section-heading">
+                    <span>MULAI SEKARANG</span>
+                    <h2>Bagaimana Cara Menggunakannya?</h2>
+                    <p>Hanya dengan beberapa langkah sederhana.</p>
+                </div>
+
+                <div class="home-step-grid">
+                    <div class="home-step-card">
+                        <span>01</span>
+                        <h3>Catat Transaksi</h3>
+                        <p>
+                            Masukkan pemasukan atau pengeluaran
+                            melalui menu Tambah Transaksi.
+                        </p>
+                    </div>
+
+                    <div class="home-step-card">
+                        <span>02</span>
+                        <h3>Pantau Keuangan</h3>
+                        <p>
+                            Periksa Dashboard dan Laporan
+                            Keuangan untuk mengetahui kondisi
+                            keuanganmu.
+                        </p>
+                    </div>
+
+                    <div class="home-step-card">
+                        <span>03</span>
+                        <h3>Buat Perencanaan</h3>
+                        <p>
+                            Gunakan Kalender Keuangan untuk
+                            menyusun rencana pemasukan dan
+                            pengeluaran.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DEVELOPER PROFILE -->
+            <section class="home-developer">
+                <div class="home-section-heading">
+                    <span>DEVELOPER PROFILE</span>
+                    <h2>Tentang Pengembang</h2>
+                    <p>
+                        MyMoney dikembangkan sebagai website
+                        pengelolaan keuangan pribadi.
+                    </p>
+                </div>
+
+                <div class="home-developer-card">
+                    <div class="home-developer-avatar">👨‍💻</div>
+
+                    <div class="home-developer-info">
+                        <span>WEBSITE DEVELOPER</span>
+                        <h2>ADYS SYAKIR</h2>
+                        <p>
+                            Pengembang MyMoney yang merancang
+                            dan membangun website pengelolaan
+                            keuangan pribadi ini.
+                        </p>
+
+                        <div class="home-developer-tags">
+                            <span>Web Development</span>
+                            <span>Personal Finance</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- HOME FOOTER -->
+            <footer class="home-footer">
+                <h2>MyMoney.</h2>
+                <p>
+                    Kelola keuangan dengan lebih bijak,
+                    mulai dari sekarang.
+                </p>
+                <span>© 2026 MyMoney. All Rights Reserved.</span>
+            </footer>
+
+        </section>
+
+        <!-- 2. FAQ PAGE -->
+        <section class="faq-page hidden" id="faq">
+
+            <div class="faq-hero">
+                <span class="faq-label">HELP CENTER</span>
+                <h1>Ada yang Bisa Kami Bantu?</h1>
+                <p>
+                    Temukan jawaban dan panduan mengenai
+                    penggunaan fitur-fitur MyMoney.
+                </p>
+
+                <div class="faq-search-box">
+                    <span>🔎</span>
+                    <input type="search" id="faqSearch"
+                        placeholder="Cari pertanyaan atau panduan..."
+                        autocomplete="off">
+                </div>
+            </div>
+
+            <div class="faq-category-section">
+                <div class="home-section-heading">
+                    <span>PUSAT BANTUAN</span>
+                    <h2>Pertanyaan yang Sering Diajukan</h2>
+                    <p>
+                        Pilih pertanyaan untuk melihat
+                        penjelasan lebih lengkap.
+                    </p>
+                </div>
+
+                <div class="faq-category">
+                    <h3>📌 Informasi Umum</h3>
+
+                    <details class="faq-item">
+                        <summary>Apa itu MyMoney?</summary>
+                        <p>
+                            MyMoney adalah website pengelolaan
+                            keuangan pribadi yang membantu
+                            pengguna mencatat pemasukan,
+                            pengeluaran, melihat laporan,
+                            dan membuat perencanaan keuangan.
+                        </p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Apa tujuan dibuatnya MyMoney?</summary>
+                        <p>
+                            MyMoney dibuat untuk membantu
+                            pengguna mengelola keuangan
+                            secara lebih teratur, memahami
+                            kondisi finansial, dan membangun
+                            kebiasaan pencatatan keuangan.
+                        </p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Apakah MyMoney bisa digunakan secara gratis?</summary>
+                        <p>
+                            MyMoney merupakan website pencatatan
+                            keuangan yang dapat digunakan melalui
+                            browser tanpa biaya penggunaan
+                            aplikasi pada versi ini.
+                        </p>
+                    </details>
+                </div>
+
+                <div class="faq-category">
+                    <h3>💰 Transaksi Keuangan</h3>
+
+                    <details class="faq-item">
+                        <summary>Bagaimana cara menambahkan transaksi?</summary>
+                        <p>
+                            Buka menu Tambah Transaksi.
+                            Pilih jenis transaksi, tentukan
+                            tanggal, pilih kategori, masukkan
+                            nominal, dan isi keterangan.
+
+                            Setelah itu tekan tombol
+                            Simpan Transaksi dan konfirmasi
+                            penyimpanan jika diminta.
+                        </p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Apa perbedaan uang masuk dan uang keluar?</summary>
+                        <p>
+                            Uang masuk merupakan pemasukan
+                            yang menambah saldo, seperti gaji,
+                            bonus, atau hadiah.
+
+                            Uang keluar merupakan pengeluaran
+                            yang mengurangi saldo, seperti
+                            makan, transportasi, belanja,
+                            dan pembayaran tagihan.
+                        </p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Bagaimana cara melihat transaksi sebelumnya?</summary>
+                        <p>
+                            Buka menu Riwayat Transaksi.
+                            Pada halaman tersebut kamu dapat
+                            melihat daftar transaksi yang
+                            telah dicatat sebelumnya.
+                        </p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Apakah transaksi yang sudah dicatat bisa dihapus?</summary>
+                        <p>
+                            Ya. Kamu dapat menggunakan tombol
+                            Hapus pada transaksi yang tersedia
+                            di menu Riwayat Transaksi.
+                            Sistem akan meminta konfirmasi
+                            sebelum penghapusan dilakukan.
+                        </p>
+                    </details>
+                </div>
+
+                <div class="faq-category">
+                    <h3>📅 Kalender Keuangan</h3>
+
+                    <details class="faq-item">
+                        <summary>Apa fungsi Kalender Keuangan?</summary>
+                        <p>
+                            Kalender Keuangan digunakan untuk
+                            membuat perencanaan pemasukan
+                            dan pengeluaran berdasarkan
+                            tanggal yang telah dipilih.
+                        </p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Bagaimana cara membuat rencana keuangan?</summary>
+                        <p>
+                            Buka menu Kalender Keuangan,
+                            pilih tanggal yang diinginkan,
+                            tentukan jenis rencana, isi nama,
+                            kategori, dan nominal.
+
+                            Setelah itu tekan tombol
+                            Simpan Rencana.
+                        </p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Apa fungsi tombol Realisasikan?</summary>
+                        <p>
+                            Tombol Realisasikan digunakan
+                            untuk mengubah rencana keuangan
+                            menjadi transaksi aktual.
+
+                            Setelah direalisasikan,
+                            data tersebut akan tercatat
+                            sebagai transaksi.
+                        </p>
+                    </details>
+                </div>
+
+                <div class="faq-category">
+                    <h3>📈 Laporan Keuangan</h3>
+
+                    <details class="faq-item">
+                        <summary>Apa fungsi Laporan Keuangan?</summary>
+                        <p>
+                            Laporan Keuangan membantu
+                            pengguna melihat total pemasukan,
+                            total pengeluaran, selisih
+                            keuangan, dan perbandingan
+                            transaksi berdasarkan bulan.
+                        </p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Bagaimana cara mengunduh laporan keuangan?</summary>
+                        <p>
+                            Pada bagian Laporan Keuangan,
+                            pilih bulan yang ingin dilaporkan,
+                            kemudian tekan tombol Export
+                            Laporan ke CSV.
+
+                            File CSV dapat dibuka menggunakan
+                            aplikasi spreadsheet seperti
+                            Microsoft Excel.
+                        </p>
+                    </details>
+                </div>
+
+                <div class="faq-category">
+                    <h3>📊 Statistik Keuangan</h3>
+
+                    <details class="faq-item">
+                        <summary>Apa fungsi menu Statistik?</summary>
+                        <p>
+                            Menu Statistik digunakan untuk
+                            menganalisis kondisi keuangan
+                            melalui grafik perkembangan saldo,
+                            perbandingan pemasukan dan
+                            pengeluaran, serta ringkasan
+                            cashflow berdasarkan transaksi.
+                        </p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Apakah grafik Statistik menggunakan data transaksi asli?</summary>
+                        <p>
+                            Ya. Grafik Statistik dirancang
+                            untuk mengambil data dari transaksi
+                            yang telah dicatat di MyMoney.
+                        </p>
+                    </details>
+                </div>
+
+                <div class="faq-category">
+                    <h3>🔐 Data dan Pengaturan</h3>
+
+                    <details class="faq-item">
+                        <summary>Di mana data transaksi MyMoney disimpan?</summary>
+                        <p>
+                            Pada versi saat ini, data transaksi
+                            dan perencanaan disimpan menggunakan
+                            LocalStorage pada browser yang
+                            digunakan.
+                        </p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Apakah data bisa otomatis tersinkronisasi ke perangkat lain?</summary>
+                        <p>
+                            Belum. Karena MyMoney saat ini
+                            menggunakan LocalStorage,
+                            data tersimpan secara lokal
+                            pada browser dan perangkat
+                            yang digunakan.
+
+                            Data tidak otomatis tersinkronisasi
+                            dengan perangkat lain.
+                        </p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Apakah data bisa hilang?</summary>
+                        <p>
+                            Data dapat berisiko hilang apabila
+                            penyimpanan browser dibersihkan,
+                            data situs dihapus, atau browser
+                            mengalami masalah.
+
+                            Karena itu, sebaiknya jangan
+                            menghapus data situs sebelum
+                            tersedia atau dilakukan proses
+                            pencadangan data.
+                        </p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Bagaimana cara mengubah tema website?</summary>
+                        <p>
+                            Gunakan pilihan tema yang tersedia
+                            pada website untuk mengganti
+                            tampilan menjadi Light Mode,
+                            Dark Mode, atau System Mode.
+                        </p>
+                    </details>
+                </div>
+
+                <div id="faqNoResult" class="faq-no-result hidden">
+                    <div>🔎</div>
+                    <h3>Pertanyaan Tidak Ditemukan</h3>
+                    <p>
+                        Coba gunakan kata kunci lain
+                        untuk menemukan jawaban yang kamu cari.
+                    </p>
+                </div>
+            </div>
+
+            <div class="faq-contact">
+                <div>
+                    <h3>Masih Membutuhkan Bantuan?</h3>
+                    <p>
+                        Semoga panduan MyMoney dapat membantu
+                        kamu menggunakan website dengan lebih mudah.
+                    </p>
+                </div>
+
+                <div class="faq-contact-icon">💡</div>
+            </div>
+
+            <footer class="faq-footer">
+                <h2>MyMoney.</h2>
+                <p>Your Personal Finance Management.</p>
+                <span>© 2026 MyMoney. All Rights Reserved.</span>
+            </footer>
+
+        </section>
+
+        <!-- 3. DASHBOARD -->
+        <header class="header" id="dashboard">
+            <div>
+                <h1>Dashboard Keuangan</h1>
+                <p>Selamat datang di MyMoney!</p>
+            </div>
+
+            <div class="date" id="currentDate"></div>
+        </header>
+
+        <!-- WELCOME BANNER -->
+        <section class="welcome-banner" id="welcomeBanner">
+            <div class="welcome-content">
+                <div class="welcome-text">
+                    <span class="welcome-date" id="welcomeDate"></span>
+                    <h2 id="welcomeGreeting">Selamat Datang!</h2>
+                    <p>Yuk, kelola keuanganmu dengan lebih bijak hari ini.</p>
+                </div>
+
+                <div class="welcome-icon">💰</div>
+            </div>
+        </section>
+
+        <!-- RINGKASAN KEUANGAN -->
+        <section class="cards">
+            <div class="card balance">
+                <p>💳 Total Saldo</p>
+                <h2 id="totalBalance">Rp0</h2>
+            </div>
+
+            <div class="card income">
+                <p>📈 Total Uang Masuk</p>
+                <h2 id="totalIncome">Rp0</h2>
+            </div>
+
+            <div class="card expense">
+                <p>📉 Total Uang Keluar</p>
+                <h2 id="totalExpense">Rp0</h2>
+            </div>
+        </section>
+
+        <!-- 4. KALENDER PERENCANAAN -->
+        <section class="calendar-section" id="kalender">
+
+            <div class="calendar-header">
+                <div>
+                    <h2>Kalender Keuangan</h2>
+                    <p>Rencanakan pemasukan dan pengeluaranmu</p>
+                </div>
+
+                <div class="calendar-navigation">
+                    <button type="button" id="prevMonth">❮</button>
+                    <h3 id="calendarMonth">Desember 2026</h3>
+                    <button type="button" id="nextMonth">❯</button>
+                </div>
+            </div>
+
+            <div class="calendar-summary">
+                <div class="calendar-summary-card">
+                    <p>Total Rencana Pemasukan</p>
+                    <h3 id="plannedIncome">Rp0</h3>
+                </div>
+
+                <div class="calendar-summary-card">
+                    <p>Total Rencana Pengeluaran</p>
+                    <h3 id="plannedExpense">Rp0</h3>
+                </div>
+
+                <div class="calendar-summary-card">
+                    <p>Selisih Rencana</p>
+                    <h3 id="plannedBalance">Rp0</h3>
+                </div>
+            </div>
+
+            <div class="calendar-legend">
+                <span class="income-dot">Pemasukan</span>
+                <span class="expense-dot">Pengeluaran</span>
+            </div>
+
+            <div class="calendar-panel">
+                <div class="calendar-weekdays">
+                    <div>Min</div>
+                    <div>Sen</div>
+                    <div>Sel</div>
+                    <div>Rab</div>
+                    <div>Kam</div>
+                    <div>Jum</div>
+                    <div>Sab</div>
+                </div>
+
+                <div class="calendar-days" id="calendarDays">
+                    <!-- Tanggal kalender dibuat melalui JavaScript -->
+                </div>
+            </div>
+
+            <div class="planning-panel">
+                <h3 id="selectedDateTitle">Pilih Tanggal</h3>
+                <p>Tambahkan rencana pemasukan atau pengeluaran.</p>
+
+                <form id="planningForm">
+
+                    <div class="form-group">
+                        <label for="planningType">Jenis Rencana</label>
+                        <select id="planningType" required>
+                            <option value="expense">Pengeluaran</option>
+                            <option value="income">Pemasukan</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="planningName">Nama Rencana</label>
+                        <input type="text" id="planningName"
+                            placeholder="Contoh: Bayar tagihan internet" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="planningCategory">Kategori</label>
+                        <input type="text" id="planningCategory"
+                            placeholder="Contoh: Tagihan, Gaji, Belanja" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="planningAmount">Nominal (Rp)</label>
+                        <input type="number" id="planningAmount"
+                            placeholder="Contoh: 350000" min="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="planningNote">Catatan (Opsional)</label>
+                        <textarea id="planningNote"
+                            placeholder="Tambahkan catatan..." rows="3"></textarea>
+                    </div>
+
+                    <button type="submit" id="savePlanning">
+                        + Simpan Rencana
+                    </button>
+
+                </form>
+            </div>
+
+            <div class="planning-list-panel">
+                <h3>Daftar Rencana</h3>
+
+                <div class="daily-finance-summary">
+                    <div class="daily-card">
+                        <h4>Pemasukan Hari Ini</h4>
+                        <p id="dailyIncome">Rp0</p>
+                    </div>
+
+                    <div class="daily-card">
+                        <h4>Pengeluaran Hari Ini</h4>
+                        <p id="dailyExpense">Rp0</p>
+                    </div>
+
+                    <div class="daily-card">
+                        <h4>Saldo Harian</h4>
+                        <p id="dailyBalance">Rp0</p>
+                    </div>
+                </div>
+
+                <div id="planningList">
+                    <p>Silakan pilih tanggal pada kalender.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- 5. LAPORAN KEUANGAN BULANAN -->
+        <section class="report-section" id="monthlyReport">
+
+            <div class="report-header">
+                <div>
+                    <h2>Laporan Keuangan</h2>
+                    <p>Ringkasan keuangan berdasarkan bulan</p>
+                </div>
+
+                <input type="month" id="reportMonth">
+            </div>
+
+            <div class="report-cards">
+                <div class="report-card">
+                    <p>Total Pemasukan</p>
+                    <h3 id="monthlyIncome">Rp0</h3>
+                </div>
+
+                <div class="report-card">
+                    <p>Total Pengeluaran</p>
+                    <h3 id="monthlyExpense">Rp0</h3>
+                </div>
+
+                <div class="report-card">
+                    <p>Selisih Bulanan</p>
+                    <h3 id="monthlyBalance">Rp0</h3>
+                </div>
+            </div>
+
+            <div class="chart-panel">
+                <h3>Perbandingan Keuangan</h3>
+
+                <div class="chart-legend">
+                    <span class="legend-income">Pemasukan</span>
+                    <span class="legend-expense">Pengeluaran</span>
+                </div>
+
+                <div class="chart-bars">
+                    <div class="chart-item">
+                        <span>Pemasukan</span>
+                        <div class="bar-background">
+                            <div class="bar-income" id="incomeBar"></div>
+                        </div>
+                        <strong id="incomePercentage">0%</strong>
+                    </div>
+
+                    <div class="chart-item">
+                        <span>Pengeluaran</span>
+                        <div class="bar-background">
+                            <div class="bar-expense" id="expenseBar"></div>
+                        </div>
+                        <strong id="expensePercentage">0%</strong>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" id="exportCSV" class="export-btn">
+                ↓ Export Laporan ke CSV
+            </button>
+
+        </section>
+
+        <!-- 6. STATISTIK KEUANGAN -->
+        <section class="statistics-page hidden" id="statistik">
+
+            <div class="statistics-header">
+                <div>
+                    <span class="statistics-label">FINANCIAL ANALYTICS</span>
+                    <h1>Statistik Keuangan</h1>
+                    <p>
+                        Analisis perkembangan dan kondisi
+                        keuangan berdasarkan transaksi kamu.
+                    </p>
+                </div>
+            </div>
+
+            <!-- FILTER PERIODE -->
+            <div class="statistics-filter-panel">
+                <div>
+                    <h3>Periode Statistik</h3>
+                    <p>
+                        Pilih periode untuk melihat perkembangan
+                        keuangan.
+                    </p>
+                </div>
+
+                <div class="statistics-filter">
+                    <select id="statisticsPeriod">
+                        <option value="daily">Harian</option>
+                        <option value="weekly">Mingguan</option>
+                        <option value="monthly" selected>Bulanan</option>
+                        <option value="3months">3 Bulan</option>
+                        <option value="6months">6 Bulan</option>
+                        <option value="yearly">Tahunan</option>
+                        <option value="all">Semua Data</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- RINGKASAN CASHFLOW -->
+            <div class="statistics-summary">
+
+                <div class="statistics-summary-card income">
+                    <div class="statistics-card-heading">
+                        <span>📈</span>
+                        <p>Total Pemasukan</p>
+                    </div>
+                    <h2 id="statisticsIncome">Rp0</h2>
+                    <small>Uang masuk pada periode terpilih</small>
+                </div>
+
+                <div class="statistics-summary-card expense">
+                    <div class="statistics-card-heading">
+                        <span>📉</span>
+                        <p>Total Pengeluaran</p>
+                    </div>
+                    <h2 id="statisticsExpense">Rp0</h2>
+                    <small>Uang keluar pada periode terpilih</small>
+                </div>
+
+                <div class="statistics-summary-card balance">
+                    <div class="statistics-card-heading">
+                        <span>💰</span>
+                        <p>Cashflow Bersih</p>
+                    </div>
+                    <h2 id="statisticsBalance">Rp0</h2>
+                    <small>Selisih pemasukan dan pengeluaran</small>
+                </div>
+
+            </div>
+
+            <!-- TREND CHART -->
+            <div class="statistics-panel">
+
+                <div class="statistics-panel-header">
+                    <div>
+                        <h2>Perkembangan Keuangan</h2>
+                        <p>
+                            Pergerakan pemasukan, pengeluaran,
+                            dan saldo dari waktu ke waktu.
+                        </p>
+                    </div>
+                    <span class="statistics-chart-icon">📈</span>
+                </div>
+
+                <div class="statistics-chart-container">
+                    <canvas id="cashflowTrendChart">
+                        Browser kamu tidak mendukung elemen canvas.
+                    </canvas>
+                </div>
+
+            </div>
+
+            <!-- BAR CHART -->
+            <div class="statistics-panel">
+
+                <div class="statistics-panel-header">
+                    <div>
+                        <h2>Perbandingan Pemasukan dan Pengeluaran</h2>
+                        <p>
+                            Perbandingan uang masuk dan uang keluar
+                            berdasarkan periode.
+                        </p>
+                    </div>
+                    <span class="statistics-chart-icon">📊</span>
+                </div>
+
+                <div class="statistics-chart-container">
+                    <canvas id="incomeExpenseChart">
+                        Browser kamu tidak mendukung elemen canvas.
+                    </canvas>
+                </div>
+
+            </div>
+
+            <!-- CASHFLOW ANALYSIS -->
+            <div class="statistics-panel statistics-cashflow-panel">
+
+                <div class="statistics-panel-header">
+                    <div>
+                        <h2>Analisis Cashflow</h2>
+                        <p>
+                            Ringkasan kondisi keuangan pada
+                            periode yang dipilih.
+                        </p>
+                    </div>
+                    <span class="statistics-chart-icon">💡</span>
+                </div>
+
+                <div class="cashflow-analysis">
+
+                    <div class="cashflow-analysis-item">
+                        <span>Persentase Pengeluaran</span>
+                        <strong id="statisticsExpensePercentage">0%</strong>
+                    </div>
+
+                    <div class="cashflow-analysis-item">
+                        <span>Persentase Sisa Pemasukan</span>
+                        <strong id="statisticsSavingPercentage">0%</strong>
+                    </div>
+
+                </div>
+
+                <div class="cashflow-note" id="statisticsCashflowNote">
+                    <div class="cashflow-note-icon">💡</div>
+                    <div>
+                        <h3>Catatan Keuangan</h3>
+                        <p id="statisticsCashflowDescription">
+                            Data analisis akan ditampilkan setelah
+                            tersedia transaksi pada periode terpilih.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- STATISTICS EMPTY STATE -->
+            <div class="statistics-empty hidden" id="statisticsEmpty">
+                <div>📊</div>
+                <h3>Belum Ada Data Statistik</h3>
+                <p>
+                    Tambahkan transaksi pemasukan atau pengeluaran
+                    untuk mulai melihat analisis keuangan kamu.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- 7. FORM DAN RIWAYAT TRANSAKSI -->
+        <section class="content">
+
+            <!-- FORM TRANSAKSI -->
+            <div class="panel" id="form-transaksi">
+                <h3>Tambah Transaksi</h3>
+
+                <form id="transactionForm">
+
+                    <label for="type">Jenis Transaksi</label>
+                    <select id="type" required>
+                        <option value="income">Uang Masuk</option>
+                        <option value="expense">Uang Keluar</option>
+                    </select>
+
+                    <label for="date">Tanggal</label>
+                    <input type="date" id="date" required>
+
+                    <label for="category">Kategori</label>
+                    <select id="category" required>
+                        <option value="Gaji">Gaji</option>
+                        <option value="Bonus">Bonus</option>
+                        <option value="Hadiah">Hadiah</option>
+                        <option value="Makan">Makan</option>
+                        <option value="Transportasi">Transportasi</option>
+                        <option value="Belanja">Belanja</option>
+                        <option value="Tagihan">Tagihan</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+
+                    <label for="amount">Jumlah (Rupiah)</label>
+                    <input type="number" id="amount"
+                        placeholder="Contoh: 50000"
+                        min="1" step="1" required>
+
+                    <label for="description">Keterangan</label>
+                    <input type="text" id="description"
+                        placeholder="Contoh: Gaji bulanan"
+                        maxlength="100" required>
+
+                    <button type="submit">+ Simpan Transaksi</button>
+
+                </form>
+            </div>
+
+            <!-- RIWAYAT TRANSAKSI -->
+            <div class="panel" id="riwayat">
+                <h3>Riwayat Transaksi</h3>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Keterangan</th>
+                                <th>Jumlah</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="transactionList">
+                            <tr>
+                                <td colspan="4" class="empty">
+                                    Belum ada transaksi.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- CHART.JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+    <!-- JAVASCRIPT UTAMA -->
+    <script src="myMoney.js"></script>
+
+</body>
+</html>
