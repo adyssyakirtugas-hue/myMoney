@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -17,8 +16,37 @@
 
 <body>
 
+    <!-- MOBILE TOPBAR (Poin 2: Navigation Drawer) -->
+    <header class="mobile-topbar" id="mobileTopbar">
+        <button
+            type="button"
+            class="drawer-toggle"
+            id="drawerToggle"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+            aria-controls="mainSidebar">
+            ☰
+        </button>
+        <span class="mobile-brand">MyMoney.</span>
+        <div class="mobile-theme-slot" id="mobileThemeSlot"></div>
+    </header>
+
+    <!-- BACKDROP DRAWER -->
+    <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+
     <!-- SIDEBAR NAVIGATION -->
-    <aside class="sidebar">
+    <aside class="sidebar" id="mainSidebar">
+        <div class="drawer-header">
+            <span class="drawer-title">Navigasi</span>
+            <button
+                type="button"
+                class="drawer-close"
+                id="drawerClose"
+                aria-label="Tutup menu navigasi">
+                ×
+            </button>
+        </div>
+
         <div class="logo">MyMoney.</div>
 
         <nav class="menu">
@@ -169,7 +197,7 @@
 
                     <div class="home-feature-card">
                         <div class="home-feature-icon">🌙</div>
-                        <h3>Light & Dark Mode</h3>
+                        <h3>Light &amp; Dark Mode</h3>
                         <p>
                             Menyesuaikan tampilan website
                             dengan pilihan tema terang,
@@ -671,9 +699,7 @@
                     <div>Sab</div>
                 </div>
 
-                <div class="calendar-days" id="calendarDays">
-                    <!-- Tanggal kalender dibuat melalui JavaScript -->
-                </div>
+                <div class="calendar-days" id="calendarDays"></div>
             </div>
 
             <div class="planning-panel">
@@ -698,8 +724,17 @@
 
                     <div class="form-group">
                         <label for="planningCategory">Kategori</label>
-                        <input type="text" id="planningCategory"
-                            placeholder="Contoh: Tagihan, Gaji, Belanja" required>
+                        <select id="planningCategory" required>
+                            <option value="" selected disabled>Pilih kategori</option>
+                            <option value="Gaji">Gaji</option>
+                            <option value="Bonus">Bonus</option>
+                            <option value="Hadiah">Hadiah</option>
+                            <option value="Makan">Makan</option>
+                            <option value="Transportasi">Transportasi</option>
+                            <option value="Belanja">Belanja</option>
+                            <option value="Tagihan">Tagihan</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
                     </div>
 
                     <div class="form-group">
@@ -824,207 +859,119 @@
                 </div>
             </div>
 
-            <!-- FILTER PERIODE -->
             <div class="statistics-filter-panel">
                 <div>
                     <h3>Periode Statistik</h3>
-                    <p>
-                        Pilih periode untuk melihat perkembangan
-                        keuangan.
-                    </p>
+                    <p>Pilih rentang waktu untuk melihat grafik dan ringkasan.</p>
                 </div>
 
-                <div class="statistics-filter">
-                    <select id="statisticsPeriod">
-                        <option value="daily">Harian</option>
-                        <option value="weekly">Mingguan</option>
-                        <option value="monthly" selected>Bulanan</option>
-                        <option value="3months">3 Bulan</option>
-                        <option value="6months">6 Bulan</option>
-                        <option value="yearly">Tahunan</option>
-                        <option value="all">Semua Data</option>
-                    </select>
-                </div>
+                <select id="statisticsPeriod" aria-label="Pilih periode statistik">
+                    <option value="daily">Hari Ini</option>
+                    <option value="weekly">7 Hari Terakhir</option>
+                    <option value="monthly" selected>Bulan Ini</option>
+                    <option value="3months">3 Bulan Terakhir</option>
+                    <option value="6months">6 Bulan Terakhir</option>
+                    <option value="yearly">Tahun Ini</option>
+                    <option value="all">Semua Waktu</option>
+                </select>
             </div>
 
-            <!-- RINGKASAN CASHFLOW -->
-            <div class="statistics-summary">
-
-                <div class="statistics-summary-card income">
-                    <div class="statistics-card-heading">
-                        <span>📈</span>
-                        <p>Total Pemasukan</p>
-                    </div>
+            <div class="statistics-summary-grid">
+                <div class="stat-card">
+                    <p>Pemasukan Periode</p>
                     <h2 id="statisticsIncome">Rp0</h2>
-                    <small>Uang masuk pada periode terpilih</small>
                 </div>
-
-                <div class="statistics-summary-card expense">
-                    <div class="statistics-card-heading">
-                        <span>📉</span>
-                        <p>Total Pengeluaran</p>
-                    </div>
+                <div class="stat-card">
+                    <p>Pengeluaran Periode</p>
                     <h2 id="statisticsExpense">Rp0</h2>
-                    <small>Uang keluar pada periode terpilih</small>
                 </div>
-
-                <div class="statistics-summary-card balance">
-                    <div class="statistics-card-heading">
-                        <span>💰</span>
-                        <p>Cashflow Bersih</p>
-                    </div>
+                <div class="stat-card">
+                    <p>Selisih Bersih</p>
                     <h2 id="statisticsBalance">Rp0</h2>
-                    <small>Selisih pemasukan dan pengeluaran</small>
                 </div>
-
+                <div class="stat-card">
+                    <p>Rasio Pengeluaran</p>
+                    <h2 id="statisticsExpensePercentage">0%</h2>
+                </div>
+                <div class="stat-card">
+                    <p>Tingkat Tabungan</p>
+                    <h2 id="statisticsSavingPercentage">0%</h2>
+                </div>
             </div>
 
-            <!-- TREND CHART -->
-            <div class="statistics-panel">
-
-                <div class="statistics-panel-header">
-                    <div>
-                        <h2>Perkembangan Keuangan</h2>
-                        <p>
-                            Pergerakan pemasukan, pengeluaran,
-                            dan saldo dari waktu ke waktu.
-                        </p>
-                    </div>
-                    <span class="statistics-chart-icon">📈</span>
-                </div>
-
-                <div class="statistics-chart-container">
-                    <canvas id="cashflowTrendChart">
-                        Browser kamu tidak mendukung elemen canvas.
-                    </canvas>
-                </div>
-
+            <div id="statisticsEmpty" class="statistics-empty hidden">
+                Belum ada transaksi pada periode ini.
             </div>
 
-            <!-- BAR CHART -->
-            <div class="statistics-panel">
-
-                <div class="statistics-panel-header">
-                    <div>
-                        <h2>Perbandingan Pemasukan dan Pengeluaran</h2>
-                        <p>
-                            Perbandingan uang masuk dan uang keluar
-                            berdasarkan periode.
-                        </p>
-                    </div>
-                    <span class="statistics-chart-icon">📊</span>
-                </div>
-
-                <div class="statistics-chart-container">
-                    <canvas id="incomeExpenseChart">
-                        Browser kamu tidak mendukung elemen canvas.
-                    </canvas>
-                </div>
-
-            </div>
-
-            <!-- CASHFLOW ANALYSIS -->
-            <div class="statistics-panel statistics-cashflow-panel">
-
-                <div class="statistics-panel-header">
-                    <div>
-                        <h2>Analisis Cashflow</h2>
-                        <p>
-                            Ringkasan kondisi keuangan pada
-                            periode yang dipilih.
-                        </p>
-                    </div>
-                    <span class="statistics-chart-icon">💡</span>
-                </div>
-
-                <div class="cashflow-analysis">
-
-                    <div class="cashflow-analysis-item">
-                        <span>Persentase Pengeluaran</span>
-                        <strong id="statisticsExpensePercentage">0%</strong>
-                    </div>
-
-                    <div class="cashflow-analysis-item">
-                        <span>Persentase Sisa Pemasukan</span>
-                        <strong id="statisticsSavingPercentage">0%</strong>
-                    </div>
-
-                </div>
-
-                <div class="cashflow-note" id="statisticsCashflowNote">
-                    <div class="cashflow-note-icon">💡</div>
-                    <div>
-                        <h3>Catatan Keuangan</h3>
-                        <p id="statisticsCashflowDescription">
-                            Data analisis akan ditampilkan setelah
-                            tersedia transaksi pada periode terpilih.
-                        </p>
+            <div class="statistics-charts-grid">
+                <div class="chart-card">
+                    <h3>Tren Cashflow &amp; Saldo Berjalan</h3>
+                    <p id="statisticsCashflowDescription">Memuat analisis cashflow...</p>
+                    <div class="chart-canvas-wrap">
+                        <canvas id="cashflowTrendChart"></canvas>
                     </div>
                 </div>
 
-            </div>
-
-            <!-- STATISTICS EMPTY STATE -->
-            <div class="statistics-empty hidden" id="statisticsEmpty">
-                <div>📊</div>
-                <h3>Belum Ada Data Statistik</h3>
-                <p>
-                    Tambahkan transaksi pemasukan atau pengeluaran
-                    untuk mulai melihat analisis keuangan kamu.
-                </p>
+                <div class="chart-card">
+                    <h3>Perbandingan Pemasukan vs Pengeluaran</h3>
+                    <div class="chart-canvas-wrap">
+                        <canvas id="incomeExpenseChart"></canvas>
+                    </div>
+                </div>
             </div>
 
         </section>
 
-        <!-- 7. FORM DAN RIWAYAT TRANSAKSI -->
-        <section class="content">
+        <!-- 7. FORM & RIWAYAT TRANSAKSI -->
+        <section class="content hidden">
 
-            <!-- FORM TRANSAKSI -->
-            <div class="panel" id="form-transaksi">
-                <h3>Tambah Transaksi</h3>
-
+            <div class="form-panel" id="form-transaksi">
+                <h2>Tambah Transaksi</h2>
                 <form id="transactionForm">
+                    <div class="form-group">
+                        <label for="type">Jenis Transaksi</label>
+                        <select id="type" required>
+                            <option value="income">Pemasukan</option>
+                            <option value="expense">Pengeluaran</option>
+                        </select>
+                    </div>
 
-                    <label for="type">Jenis Transaksi</label>
-                    <select id="type" required>
-                        <option value="income">Uang Masuk</option>
-                        <option value="expense">Uang Keluar</option>
-                    </select>
+                    <div class="form-group">
+                        <label for="date">Tanggal</label>
+                        <input type="date" id="date" required>
+                    </div>
 
-                    <label for="date">Tanggal</label>
-                    <input type="date" id="date" required>
+                    <div class="form-group">
+                        <label for="category">Kategori</label>
+                        <select id="category" required>
+                            <option value="" selected disabled>Pilih kategori</option>
+                            <option value="Gaji">Gaji</option>
+                            <option value="Bonus">Bonus</option>
+                            <option value="Hadiah">Hadiah</option>
+                            <option value="Makan">Makan</option>
+                            <option value="Transportasi">Transportasi</option>
+                            <option value="Belanja">Belanja</option>
+                            <option value="Tagihan">Tagihan</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
 
-                    <label for="category">Kategori</label>
-                    <select id="category" required>
-                        <option value="Gaji">Gaji</option>
-                        <option value="Bonus">Bonus</option>
-                        <option value="Hadiah">Hadiah</option>
-                        <option value="Makan">Makan</option>
-                        <option value="Transportasi">Transportasi</option>
-                        <option value="Belanja">Belanja</option>
-                        <option value="Tagihan">Tagihan</option>
-                        <option value="Lainnya">Lainnya</option>
-                    </select>
+                    <div class="form-group">
+                        <label for="amount">Nominal (Rp)</label>
+                        <input type="number" id="amount" placeholder="Contoh: 100000" min="1" required>
+                    </div>
 
-                    <label for="amount">Jumlah (Rupiah)</label>
-                    <input type="number" id="amount"
-                        placeholder="Contoh: 50000"
-                        min="1" step="1" required>
+                    <div class="form-group">
+                        <label for="description">Keterangan</label>
+                        <input type="text" id="description" placeholder="Contoh: Belanja bulanan" required>
+                    </div>
 
-                    <label for="description">Keterangan</label>
-                    <input type="text" id="description"
-                        placeholder="Contoh: Gaji bulanan"
-                        maxlength="100" required>
-
-                    <button type="submit">+ Simpan Transaksi</button>
-
+                    <button type="submit">Simpan Transaksi</button>
                 </form>
             </div>
 
-            <!-- RIWAYAT TRANSAKSI -->
-            <div class="panel" id="riwayat">
-                <h3>Riwayat Transaksi</h3>
-
+            <div class="table-panel" id="riwayat">
+                <h2>Riwayat Transaksi</h2>
                 <div class="table-wrapper">
                     <table>
                         <thead>
@@ -1035,31 +982,170 @@
                                 <th>Aksi</th>
                             </tr>
                         </thead>
-
-                        <tbody id="transactionList">
-                            <tr>
-                                <td colspan="4" class="empty">
-                                    Belum ada transaksi.
-                                </td>
-                            </tr>
-                        </tbody>
+                        <tbody id="transactionList"></tbody>
                     </table>
                 </div>
-
             </div>
 
         </section>
 
     </main>
 
-    <!-- TOAST NOTIFICATION -->
-    <div id="toastContainer" class="toast-container"></div>
+    <!-- FLOATING AI ASSISTANT WIDGET (MUNCUL DI SEMUA TAB) -->
+    <button
+        type="button"
+        id="aiFabBtn"
+        class="ai-fab-btn"
+        aria-label="Buka Asisten MyMoney AI"
+        aria-expanded="false"
+        aria-controls="ai-proyeksi">
+        <span id="aiFabIcon" aria-hidden="true">🤖</span>
+    </button>
 
-    <!-- CHART.JS -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <section
+        id="ai-proyeksi"
+        class="ai-widget-panel hidden"
+        role="dialog"
+        aria-modal="false"
+        aria-label="MyMoney Intelligence">
 
-    <!-- JAVASCRIPT UTAMA -->
+        <header class="ai-widget-header">
+            <div class="ai-widget-brand">
+                <span class="ai-widget-avatar" aria-hidden="true">AI</span>
+                <div>
+                    <strong>MyMoney Intelligence</strong>
+                    <small id="aiHorizonInfo">Status: <span id="aiStatusBadge">Aman</span></small>
+                </div>
+            </div>
+
+            <div class="ai-widget-actions">
+                <button type="button" id="aiClearChatBtn" class="ai-icon-btn" title="Bersihkan chat" aria-label="Bersihkan chat">🗑</button>
+                <button type="button" id="aiExpandBtn" class="ai-icon-btn" title="Perbesar / Perkecil" aria-label="Perbesar atau perkecil jendela AI">⤢</button>
+                <button type="button" id="aiCloseBtn" class="ai-icon-btn" title="Tutup" aria-label="Tutup jendela AI">⌄</button>
+            </div>
+        </header>
+
+        <div class="ai-widget-kpis">
+            <div class="ai-mini-kpi">
+                <span>Saldo Sekarang</span>
+                <strong id="aiCurrentBalance">Rp0</strong>
+            </div>
+            <div class="ai-mini-kpi">
+                <span>Proyeksi Akhir</span>
+                <strong id="aiProjectedBalance">Rp0</strong>
+            </div>
+            <div class="ai-mini-kpi">
+                <span>Burn Rate</span>
+                <strong id="aiBurnRate">Rp0/hr</strong>
+            </div>
+        </div>
+
+        <div id="aiReferenceBox" class="ai-ref-box">
+            <span>Referensi Simulasi</span>
+            <strong>Belum ada simulasi</strong>
+        </div>
+
+        <div class="ai-widget-body">
+            <div id="aiChatMessages" class="ai-chat-messages" role="log" aria-live="polite"></div>
+
+            <div class="ai-chips-section">
+                <span class="ai-chips-title">Pertanyaan yang sering diajukan:</span>
+                <div class="ai-quick-chips">
+                    <button type="button" class="ai-chip" data-prompt="Ringkasan kondisi saldo dan proyeksi saya">Ringkasan Proyeksi Saldo</button>
+                    <button type="button" class="ai-chip" data-prompt="Batas aman harian saya berapa?">Batas Aman Belanja Harian</button>
+                    <button type="button" class="ai-chip" data-prompt="Kalau belanja 500rb gimana?">Simulasi Belanja Rp500rb</button>
+                    <button type="button" class="ai-chip" data-prompt="Bonus masuk 1.5jt gimana proyeksinya?">Simulasi Pemasukan Rp1,5jt</button>
+                </div>
+            </div>
+
+            <details class="ai-drawer-details">
+                <summary>⚙️ Atur Parameter &amp; Rincian Proyeksi</summary>
+
+                <form id="aiProjectionForm" class="ai-param-grid">
+                    <label>
+                        <span>Estimasi Pemasukan</span>
+                        <input type="number" id="aiExpectedIncome" min="0" step="1000" value="0">
+                    </label>
+                    <label>
+                        <span>Kebutuhan Pokok</span>
+                        <input type="number" id="aiEssentialSpend" min="0" step="1000" value="0">
+                    </label>
+                    <label>
+                        <span>Tagihan &amp; Transport</span>
+                        <input type="number" id="aiBillsSpend" min="0" step="1000" value="0">
+                    </label>
+                    <label>
+                        <span>Gaya Hidup / Belanja</span>
+                        <input type="number" id="aiLifestyleSpend" min="0" step="1000" value="0">
+                    </label>
+                    <label style="grid-column: 1 / -1;">
+                        <span>Target Dana Cadangan (Buffer)</span>
+                        <input type="number" id="aiBufferTarget" min="0" step="1000" value="0">
+                    </label>
+
+                    <div class="ai-param-actions">
+                        <button type="submit" class="ai-btn-save">Hitung Ulang</button>
+                        <button type="button" id="aiAutoFillBtn" class="ai-btn-auto">Isi dari 30 Hari</button>
+                    </div>
+                </form>
+
+                <div id="aiBreakdownList" class="ai-breakdown-list"></div>
+                <p id="aiSummaryText" style="margin:8px 0 4px;font-size:11.5px;"></p>
+                <small id="aiDailyAllowanceText" style="display:block;font-weight:650;"></small>
+                <ul id="aiActionList" class="ai-action-list"></ul>
+            </details>
+        </div>
+
+        <form id="aiChatForm" class="ai-chat-form">
+            <input
+                type="text"
+                id="aiChatInput"
+                placeholder="Tulis pertanyaan Anda..."
+                autocomplete="off">
+            <button type="submit" aria-label="Kirim pesan">➤</button>
+        </form>
+    </section>
+
+    <!-- CHART.JS & SCRIPT UTAMA -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="myMoney.js"></script>
 
+    <!-- KONTROL BUKA/TUTUP WIDGET AI -->
+    <script>
+        (function () {
+            const fabBtn = document.getElementById("aiFabBtn");
+            const fabIcon = document.getElementById("aiFabIcon");
+            const panel = document.getElementById("ai-proyeksi");
+            const closeBtn = document.getElementById("aiCloseBtn");
+            const expandBtn = document.getElementById("aiExpandBtn");
+
+            function toggleAiWidget(forceOpen) {
+                if (!panel || !fabBtn) return;
+                const willOpen = typeof forceOpen === "boolean"
+                    ? forceOpen
+                    : panel.classList.contains("hidden");
+
+                panel.classList.toggle("hidden", !willOpen);
+                fabBtn.setAttribute("aria-expanded", String(willOpen));
+                if (fabIcon) fabIcon.textContent = willOpen ? "⌄" : "🤖";
+
+                if (willOpen) {
+                    if (typeof renderAiProjection === "function") renderAiProjection();
+                    if (typeof renderAiChatMessages === "function") renderAiChatMessages();
+                    document.getElementById("aiChatInput")?.focus();
+                }
+            }
+
+            fabBtn?.addEventListener("click", () => toggleAiWidget());
+            closeBtn?.addEventListener("click", () => toggleAiWidget(false));
+            expandBtn?.addEventListener("click", () => panel?.classList.toggle("is-expanded"));
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && panel && !panel.classList.contains("hidden")) {
+                    toggleAiWidget(false);
+                }
+            });
+        })();
+    </script>
 </body>
 </html>
