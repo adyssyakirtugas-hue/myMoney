@@ -1,7 +1,7 @@
 /* ==========================================
    MYMONEY - PERSONAL FINANCE
-   FINAL CSS V10 (FULL-CHAT AI + HORIZONTAL CHIPS + COMPACT GRID)
-   RESPONSIVE + LIGHT/DARK MODE
+   FINAL CSS V10.1 (FULL-CHAT AI + HORIZONTAL CHIPS + COMPACT GRID)
+   RESPONSIVE + LIGHT/DARK MODE + SAFE AREA
    ========================================== */
 
 
@@ -1729,7 +1729,7 @@ html[data-theme="dark"] button:not(.delete-btn):not(.calendar-day):not(.drawer-t
         max-width: 100%;
         min-width: 0;
         margin-left: 0;
-        padding: 16px 16px 84px;
+        padding: 16px 16px calc(84px + env(safe-area-inset-bottom, 0px));
     }
 
     .header {
@@ -2365,7 +2365,7 @@ html[data-theme="dark"] #riwayat .table-wrapper td.tx-amount.text-expense {
 .ai-fab-btn {
     position: fixed;
     right: 22px;
-    bottom: 22px;
+    bottom: calc(22px + env(safe-area-inset-bottom, 0px));
     z-index: 99995;
     width: 56px;
     height: 56px;
@@ -2390,7 +2390,7 @@ html[data-theme="dark"] #riwayat .table-wrapper td.tx-amount.text-expense {
 .ai-widget-panel {
     position: fixed;
     right: 22px;
-    bottom: 88px;
+    bottom: calc(88px + env(safe-area-inset-bottom, 0px));
     z-index: 99996;
     width: min(388px, calc(100vw - 28px));
     max-height: min(565px, calc(100vh - 112px));
@@ -2418,17 +2418,24 @@ html[data-theme="dark"] #riwayat .table-wrapper td.tx-amount.text-expense {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    padding: 13px 15px;
+    gap: 8px;
+    padding: 12px 14px;
     background: linear-gradient(125deg, #0f4e6d 0%, #139367 100%);
     color: #ffffff;
+    overflow: hidden;
 }
 
 .ai-widget-brand {
     display: flex;
     align-items: center;
     gap: 10px;
+    flex: 1 1 auto;
     min-width: 0;
+}
+
+.ai-widget-brand > div {
+    min-width: 0;
+    flex: 1 1 auto;
 }
 
 .ai-widget-avatar {
@@ -2459,14 +2466,18 @@ html[data-theme="dark"] #riwayat .table-wrapper td.tx-amount.text-expense {
 
 .ai-widget-brand strong {
     display: block;
-    font-size: 14px;
+    font-size: 13.5px;
     line-height: 1.2;
     color: #ffffff !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .ai-widget-brand small {
     display: block;
-    font-size: 11px;
+    font-size: 10.5px;
+    line-height: 1.25;
     color: rgba(255, 255, 255, 0.88) !important;
     white-space: nowrap;
     overflow: hidden;
@@ -2476,7 +2487,7 @@ html[data-theme="dark"] #riwayat .table-wrapper td.tx-amount.text-expense {
 .ai-widget-actions {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     flex-shrink: 0;
 }
 
@@ -2493,6 +2504,7 @@ html[data-theme="dark"] #riwayat .table-wrapper td.tx-amount.text-expense {
     cursor: pointer;
     display: grid;
     place-items: center;
+    flex-shrink: 0;
 }
 
 .ai-icon-btn:hover {
@@ -2592,7 +2604,7 @@ html[data-theme="dark"] #aiStatusBadge.is-deficit {
     flex-direction: column;
     justify-content: space-between;
     gap: 12px;
-    padding: 13px;
+    padding: 13px 13px 16px;
 }
 
 .ai-chat-messages {
@@ -2773,7 +2785,7 @@ html[data-theme="dark"] #aiStatusBadge.is-deficit {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 10px 12px;
+    padding: 10px 12px calc(12px + env(safe-area-inset-bottom, 0px));
     border-top: 1px solid var(--mm-border);
     background: var(--mm-surface);
 }
@@ -2800,6 +2812,7 @@ html[data-theme="dark"] #aiStatusBadge.is-deficit {
     cursor: pointer;
     display: grid;
     place-items: center;
+    flex-shrink: 0;
 }
 
 @media (min-width: 601px) {
@@ -2811,26 +2824,65 @@ html[data-theme="dark"] #aiStatusBadge.is-deficit {
 @media (max-width: 600px) {
     .ai-fab-btn {
         right: 14px;
-        bottom: 14px;
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
         width: 52px;
         height: 52px;
         font-size: 24px;
     }
 
+    .ai-widget-header {
+        padding: 10px 12px;
+        gap: 6px;
+    }
+
+    .ai-widget-brand {
+        gap: 8px;
+    }
+
+    .ai-widget-avatar {
+        width: 32px;
+        height: 32px;
+        font-size: 12px;
+        border-radius: 10px;
+    }
+
+    .ai-widget-brand strong {
+        font-size: 12.5px;
+    }
+
+    .ai-widget-brand small {
+        font-size: 9.5px;
+    }
+
+    .ai-widget-actions {
+        gap: 4px;
+    }
+
+    .ai-icon-btn {
+        width: 28px;
+        height: 28px;
+        font-size: 12px;
+    }
+
+    .ai-chip {
+        padding: 5px 10px;
+        font-size: 11px;
+    }
+
     .ai-widget-panel {
         right: 12px !important;
         left: 12px !important;
-        bottom: 76px !important;
+        bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
         width: auto !important;
-        height: 62dvh;
-        max-height: 62dvh !important;
+        height: 60dvh;
+        max-height: 60dvh !important;
     }
 
     .ai-widget-panel.is-expanded {
         top: 64px !important;
         right: 12px !important;
         left: 12px !important;
-        bottom: 16px !important;
+        bottom: calc(28px + env(safe-area-inset-bottom, 0px)) !important;
         width: auto !important;
         height: auto !important;
         max-height: none !important;
@@ -2848,7 +2900,7 @@ html[data-theme="dark"] #aiStatusBadge.is-deficit {
 
 @media (max-width: 700px) {
     .main {
-        padding-bottom: 108px !important;
+        padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px)) !important;
     }
 
     #statistik .statistics-summary-grid {

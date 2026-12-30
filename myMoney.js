@@ -1,6 +1,6 @@
 // ==========================================
 // MYMONEY - FINANCIAL MANAGEMENT
-// FINAL V13.1 (WPS EXCEL FIX + FULL-CHAT BUDGET AI + FLEXIBLE BALANCE CURHAT PARSER + AFFIX NLU)
+// FINAL V13.2 (PROJECTION TRANSPARENCY + CONSERVATIVE ASSUMPTIONS + BURN RATE SYNC)
 // HOME + DASHBOARD + TRANSAKSI + KALENDER
 // STATISTIK + FLOATING AI + FAQ SEARCH
 // TOAST + CONFIRMATION + LIGHT/DARK/SYSTEM
@@ -2055,14 +2055,21 @@ function getUpcomingPlannedNet(nowDate) {
     return net;
 }
 
+function loadSavedAiAssumptionsRaw() {
+    try {
+        const raw = localStorage.getItem(AI_ASSUMPTIONS_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return parsed && typeof parsed === "object" ? parsed : null;
+    } catch {
+        return null;
+    }
+}
+
 function loadAiAssumptions() {
     const defaults = estimateCategoryDefaults(getSafeTransactions());
-    try {
-        const saved = JSON.parse(localStorage.getItem(AI_ASSUMPTIONS_KEY) || "null");
-        return { ...defaults, ...(saved || {}) };
-    } catch {
-        return defaults;
-    }
+    const saved = loadSavedAiAssumptionsRaw();
+    return { ...defaults, ...(saved || {}) };
 }
 
 function saveAiAssumptions(data) {
@@ -2109,7 +2116,14 @@ function computeAiProjectionSnapshot(overrideAssumptions = null, extraOffset = n
     const txList = getSafeTransactions();
     const actualBalance = getActualBalance(txList);
 
-    const assumptions = { ...loadAiAssumptions(), ...(overrideAssumptions || {}) };
+    const savedRaw = loadSavedAiAssumptionsRaw();
+    const defaults = estimateCategoryDefaults(txList);
+    const assumptions = {
+        ...defaults,
+        ...(savedRaw || {}),
+        ...(overrideAssumptions || {})
+    };
+
     const balanceOverride = Math.max(0, toSafeNumber(assumptions.balanceOverride));
     const referenceBalance = balanceOverride > 0 ? balanceOverride : actualBalance;
     const balanceSourceLabel = balanceOverride > 0 ? "override sisa lalu" : "saldo aktual";
@@ -2118,8 +2132,10 @@ function computeAiProjectionSnapshot(overrideAssumptions = null, extraOffset = n
     const endOfNextMonth = new Date(now.getFullYear(), now.getMonth() + 2, 0);
     const daysRemaining = Math.max(1, Math.round((endOfNextMonth - now) / 86400000));
 
+    // Konservatif: proyeksi otomatis tidak menggandakan asumsi kecuali ada parameter tersimpan/diisi manual
+    const hasCustomAssumptions = Boolean(savedRaw || overrideAssumptions);
     const remainingDaysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate() - now.getDate() + 1;
-    const aspectFactor = 1 + Math.min(1, remainingDaysInMonth / 30);
+    const aspectFactor = hasCustomAssumptions ? (1 + Math.min(0.5, remainingDaysInMonth / 60)) : 0;
 
     const essentialProjected = Math.max(0, toSafeNumber(assumptions.essentialSpend)) * aspectFactor;
     const billsProjected = Math.max(0, toSafeNumber(assumptions.billsSpend)) * aspectFactor;
@@ -2164,6 +2180,7 @@ function computeAiProjectionSnapshot(overrideAssumptions = null, extraOffset = n
         daysRemaining,
         aspectFactor,
         projectedIncome,
+        monthlyAspectsSpend,
         essentialProjected,
         billsProjected,
         lifestyleProjected,
@@ -2215,7 +2232,7 @@ function renderAiProjection() {
     if (breakdownEl) {
         const rows = [
             [`Saldo Acuan (${snap.balanceSourceLabel})`, formatRupiah(snap.referenceBalance)],
-            ["Estimasi Pemasukan (sisa bln ini + bln depan)", `+${formatRupiah(snap.projectedIncome)}`],
+            ["Estimasi Pemasukan (asumsi)", `+${formatRupiah(snap.projectedIncome)}`],
             ["Kebutuhan Pokok (proyeksi)", `-${formatRupiah(snap.essentialProjected)}`],
             ["Tagihan & Transportasi (proyeksi)", `-${formatRupiah(snap.billsProjected)}`],
             ["Gaya Hidup / Belanja (proyeksi)", `-${formatRupiah(snap.lifestyleProjected)}`],
@@ -2451,6 +2468,7 @@ function buildCurhatFinancialReply(promptText, snap) {
 
     setStatisticsText("aiCurrentBalance", formatRupiah(baseBalance));
     setStatisticsText("aiProjectedBalance", formatRupiah(projectedBalance));
+    setStatisticsText("aiBurnRate", `${formatRupiah(Math.max(0, totalExpense / days))}/hr`);
     const badge = document.getElementById("aiStatusBadge");
     if (badge) {
         badge.textContent = status.statusLabel;
@@ -2460,13 +2478,13 @@ function buildCurhatFinancialReply(promptText, snap) {
 
     const lines = [
         `Rincian curhat keuangan (${items.length} item):`,
-        ...items.map(it => `• ${it.type === "income" ? "+" : "-"} ${formatRupiah(it.amount)} (${it.label})`),
-        `• Total pemasukan item: ${formatRupiah(totalIncome)}`,
-        `• Total pengeluaran item: ${formatRupiah(totalExpense)}`,
-        `• Selisih bersih item: ${netDelta >= 0 ? "+" : "-"}${formatRupiah(Math.abs(netDelta))}`,
-        `• Saldo acuan: ${formatRupiah(baseBalance)}`,
-        `• Estimasi sisa akhir ${snap.horizonLabel}: ${formatRupiah(projectedBalance)} (${status.statusLabel})`,
-        `• Batas aman per hari (~${days} hari): ${formatRupiah(dailyAllowance)}/hari`
+        ...items.map(it => `- ${it.type === "income" ? "+" : "-"} ${formatRupiah(it.amount)} (${it.label})`),
+        `- Total pemasukan item: ${formatRupiah(totalIncome)}`,
+        `- Total pengeluaran item: ${formatRupiah(totalExpense)}`,
+        `- Selisih bersih item: ${netDelta >= 0 ? "+" : "-"}${formatRupiah(Math.abs(netDelta))}`,
+        `- Saldo acuan: ${formatRupiah(baseBalance)}`,
+        `- Estimasi sisa akhir ${snap.horizonLabel}: ${formatRupiah(projectedBalance)} (${status.statusLabel})`,
+        `- Batas aman per hari (~${days} hari): ${formatRupiah(dailyAllowance)}/hari`
     ];
 
     if (statedBalance !== null) {
@@ -2521,12 +2539,12 @@ function buildAiAssistantReply(promptText) {
 
         return [
             `Pembagian dana ${formatRupiah(budget)} untuk ${days} hari (${Math.round(reserveRatio * 100)}% target sisa):`,
-            `• Kebutuhan Pokok (50%): ${formatRupiah(pokok)}`,
-            `• Tagihan & Transport (30%): ${formatRupiah(tagihan)}`,
-            `• Gaya Hidup / Bebas (20%): ${formatRupiah(bebas)}`,
-            `• Target Sisa / Tabungan: ${formatRupiah(targetReserve)}`,
-            `• Batas aman harian: ~${formatRupiah(perDay)}/hari`,
-            `• Catatan: ${actualNote}`
+            `- Kebutuhan Pokok (50%): ${formatRupiah(pokok)}`,
+            `- Tagihan & Transport (30%): ${formatRupiah(tagihan)}`,
+            `- Gaya Hidup / Bebas (20%): ${formatRupiah(bebas)}`,
+            `- Target Sisa / Tabungan: ${formatRupiah(targetReserve)}`,
+            `- Batas aman harian: ~${formatRupiah(perDay)}/hari`,
+            `- Catatan: ${actualNote}`
         ].join("\n");
     }
 
@@ -2568,8 +2586,8 @@ function buildAiAssistantReply(promptText) {
 
         return [
             `Simulasi campuran (masuk ${formatRupiah(income)}, keluar ${formatRupiah(spend)}, net ${netDelta >= 0 ? "+" : "-"}${formatRupiah(Math.abs(netDelta))}):`,
-            `• Proyeksi saldo berubah dari ${formatRupiah(prevProjected)} menjadi ${formatRupiah(updated.projectedBalance)} (${updated.statusLabel}).`,
-            `• Batas aman harian baru: ~${formatRupiah(updated.safeDailyAllowance)}/hari.`
+            `- Proyeksi saldo berubah dari ${formatRupiah(prevProjected)} menjadi ${formatRupiah(updated.projectedBalance)} (${updated.statusLabel}).`,
+            `- Batas aman harian baru: ~${formatRupiah(updated.safeDailyAllowance)}/hari.`
         ].join("\n");
     }
 
@@ -2594,8 +2612,8 @@ function buildAiAssistantReply(promptText) {
         const modeLabel = isReplace ? "override offset" : "akumulasi offset";
         return [
             `Simulasi pemasukan ${formatRupiah(income)} (${modeLabel}: ${aiChatState.simulationOffset >= 0 ? "+" : "-"}${formatRupiah(Math.abs(aiChatState.simulationOffset))}):`,
-            `• Proyeksi saldo berubah dari ${formatRupiah(prevProjected)} menjadi ${formatRupiah(updated.projectedBalance)} (${updated.statusLabel}).`,
-            `• Batas aman harian baru: ~${formatRupiah(updated.safeDailyAllowance)}/hari.`
+            `- Proyeksi saldo berubah dari ${formatRupiah(prevProjected)} menjadi ${formatRupiah(updated.projectedBalance)} (${updated.statusLabel}).`,
+            `- Batas aman harian baru: ~${formatRupiah(updated.safeDailyAllowance)}/hari.`
         ].join("\n");
     }
 
@@ -2620,8 +2638,8 @@ function buildAiAssistantReply(promptText) {
         const modeLabel = isReplace ? "override offset" : "akumulasi offset";
         return [
             `Simulasi pengeluaran ${formatRupiah(spend)} (${modeLabel}: ${aiChatState.simulationOffset >= 0 ? "+" : "-"}${formatRupiah(Math.abs(aiChatState.simulationOffset))}):`,
-            `• Proyeksi saldo berubah dari ${formatRupiah(prevProjected)} menjadi ${formatRupiah(updated.projectedBalance)} (${updated.statusLabel}).`,
-            `• Selisih terhadap target buffer (${formatRupiah(updated.bufferTarget)}): ${formatRupiah(updated.projectedBalance - updated.bufferTarget)}.`
+            `- Proyeksi saldo berubah dari ${formatRupiah(prevProjected)} menjadi ${formatRupiah(updated.projectedBalance)} (${updated.statusLabel}).`,
+            `- Selisih terhadap target buffer (${formatRupiah(updated.bufferTarget)}): ${formatRupiah(updated.projectedBalance - updated.bufferTarget)}.`
         ].join("\n");
     }
 
@@ -2629,7 +2647,15 @@ function buildAiAssistantReply(promptText) {
         return `Batas aman harian saat ini sekitar ${formatRupiah(snap.safeDailyAllowance)}/hari untuk sisa ${snap.daysRemaining} hari (burn rate estimasi ${formatRupiah(snap.burnRateDaily)}/hari).`;
     }
 
-    return `Ringkasan proyeksi hingga akhir ${snap.horizonLabel}:\n• Saldo acuan (${snap.balanceSourceLabel}): ${formatRupiah(snap.referenceBalance)}\n• Proyeksi saldo: ${formatRupiah(snap.projectedBalance)} (${snap.statusLabel})\n• Rencana kalender belum terealisasi: ${snap.plannedNet >= 0 ? "+" : "-"}${formatRupiah(Math.abs(snap.plannedNet))}\n• Saran utama: ${snap.actions[0] || snap.narrative}`;
+    return [
+        `Ringkasan proyeksi hingga akhir ${snap.horizonLabel}:`,
+        `- Saldo acuan (${snap.balanceSourceLabel}): ${formatRupiah(snap.referenceBalance)}`,
+        `- Estimasi pemasukan asumsi: +${formatRupiah(snap.projectedIncome)}`,
+        `- Estimasi pengeluaran asumsi: -${formatRupiah(snap.monthlyAspectsSpend)}`,
+        `- Rencana kalender belum terealisasi: ${snap.plannedNet >= 0 ? "+" : "-"}${formatRupiah(Math.abs(snap.plannedNet))}`,
+        `- Proyeksi saldo: ${formatRupiah(snap.projectedBalance)} (${snap.statusLabel})`,
+        `- Saran utama: ${snap.actions[0] || snap.narrative}`
+    ].join("\n");
 }
 
 function submitAiChatPrompt(text) {
@@ -2773,4 +2799,4 @@ initializeFAQSearch();
 isAppInitialized = true;
 showPage("home");
 
-console.log("MyMoney FINAL V13.1 berhasil dijalankan!");
+console.log("MyMoney FINAL V13.2 berhasil dijalankan!");
